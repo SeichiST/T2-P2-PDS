@@ -1,0 +1,33 @@
+package com.hotel;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import java.io.File;
+import java.time.Duration;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class LoginAcmeBankTest {
+
+    WebDriver driver;
+
+    @BeforeEach
+    void setUp() {
+        driver = new ChromeDriver();
+        driver.manage().window().maximize();
+        driver.manage().deleteAllCookies();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+
+        String ruta = new File("src/test/resources/login_acmebank.html")
+                .getAbsoluteFile().toURI().toString();
+        driver.get(ruta);
+    }
+
+    @Test
+    void configuracion_navegaALaPaginaDeLogin() {
+        assertEquals("ACME Bank - Login", driver.getTitle());
+    }
+}
