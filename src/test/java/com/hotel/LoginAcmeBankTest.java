@@ -1,5 +1,6 @@
 package com.hotel;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
@@ -25,6 +26,13 @@ class LoginAcmeBankTest {
         String ruta = new File("src/test/resources/login_acmebank.html")
                 .getAbsoluteFile().toURI().toString();
         driver.get(ruta);
+    }
+
+    @AfterEach
+    void tearDown() {
+        if (driver != null) {
+            driver.quit();
+        }
     }
 
     @Test
